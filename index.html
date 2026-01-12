@@ -1,0 +1,40 @@
+<!DOCTYPE html> 
+<html> 
+  <head> 
+    <style>
+      #strength { height: 10px; 
+                 width: 100%; 
+                 background: #ddd; 
+                 margin-top: 5px; }
+      .weak { background: red; } 
+      .medium { background: orange; } 
+      .strong { background: green; } 
+    </style> 
+  </head>
+  <body> 
+    <input type="password" id="password" placeholder="Enter password"> 
+    <div id="strength">
+    </div>
+    <p id="feedback"></p>
+    <script> document.getElementById('password').addEventListener('input', function() 
+  { 
+    let pass = this.value; 
+   let strengthBar = document.getElementById('strength'); 
+   let feedback = document.getElementById('feedback');
+   let strength = 0; if (pass.length >= 8) strength++; 
+   if (/[A-Z]/.test(pass)) strength++; 
+   if (/[0-9]/.test(pass)) strength++; 
+   if (/[^A-Za-z0-9]/.test(pass)) strength++;
+   strengthBar.className = ''; 
+   if (strength <= 1) 
+   { strengthBar.classList.add('weak'); 
+    feedback.innerText = 'Weak – Use more characters and symbols'; 
+   } 
+   else if (strength == 2) 
+   { 
+     strengthBar.classList.add('medium'); feedback.innerText = 'Medium – Add numbers & special characters'; 
+   } 
+   else { 
+     strengthBar.classList.add('strong'); feedback.innerText = 'Strong Password!'; 
+        }
+                                                                                       
